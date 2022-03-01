@@ -9,13 +9,13 @@ Dependencies:
 - Network tab: floating ip
 
 ##Login:
-If you do not have ´ssh keys´ installed, install them for Linux with:
+If you do not have `ssh keys installed, install them for Linux with:
 
-´ssh-keygen´
+`ssh-keygen`
 
 A message comes up to ask which folder to install the keys in, pass-phrase and repeat pass-phrase. Just press enter 3 times.
 Connect to Droplet with the command:
 
-´ssh-copy-id root@159.65.57.135´
+`ssh-copy-id root@159.65.57.135`
 
 Now, the Droplet asks for the password. Enter this. You should be in.
