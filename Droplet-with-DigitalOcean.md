@@ -15,7 +15,7 @@ If you do not have `ssh keys installed, install them for Linux with:
 
 For macOS use:
 
-'ssh-keygen -t rsa'
+`ssh-keygen -t rsa`
 
 A message comes up to ask which folder to install the keys in, pass-phrase and repeat pass-phrase. Just press enter 3 times.
 Connect to Droplet with the command:
