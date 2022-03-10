@@ -8,7 +8,6 @@
 - Add a new message to the system
 - Sessions check out Gorilla's sessions
 
-
 ## Storage
 
 SQL statements are storage layer
