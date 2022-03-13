@@ -1,8 +1,6 @@
 # Users
 
-## Register
-
-Path: `/register`
+## `/register`
 
 ### Request
 
@@ -31,9 +29,7 @@ Empty string if there are no errors, otherwise a string describing the error
 - `201`: When everything went well
 
 
-## Login & Logout
-
-Path: `/login`, `/logout`
+## `login`, `logout`
 
 ### Request 
 
@@ -44,7 +40,7 @@ Path: `/login`, `/logout`
 }
 ```
 
-### Login Response
+### `/login` Response
 
 ```js
 {
@@ -63,18 +59,16 @@ Path: `/login`, `/logout`
 - `403`: When the password is incorrect
 - `200`: When the user is logged in
 
-### Logout Response
+### `logout` Response
 
-No response object
+There is no body in the response.
 
 #### Status Codes
 
 - `200`: When the user is logged out
 
 
-## Timeline
-
-Path: `/msgs/{username}`
+## `/msgs/{username}`
 
 ### Response 
 
@@ -104,9 +98,7 @@ Path: `/msgs/{username}`
 - `500`: When the messages for the user could not be read from the database, or when the messages could not be marshaled as a JSON object
 - `200`: When there is content in the body
 
-## Follow
-
-`/fllw/{username}`
+## `/fllw/{username}`
 
 #### Status Codes
 
@@ -116,9 +108,7 @@ Path: `/msgs/{username}`
 - `500`: When the follow operation fails for any reason
 - `200`: When the user that is logged in now follows the username in path
 
-## Unfollow
-
-`/unfllw/{username}`
+## `/unfllw/{username}`
 
 #### Status Codes
 
