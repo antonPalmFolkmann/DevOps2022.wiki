@@ -17,7 +17,7 @@
 {
     username: "username",
     email: "email@email.com",
-    avatar: "www.image_url.com"
+    avatar: "www.image_url.com",
     follows: [ "username1", "username2", ...,  "usernamex" ]
 }
 ```
