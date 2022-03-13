@@ -1,5 +1,7 @@
 # 3-Tier Architecture
 
+![image](https://user-images.githubusercontent.com/74768013/158079843-a5057fb0-3d15-4f33-b505-604e81b16f25.png)
+
 ## Program Functions
 
 - Create and connect to a database
