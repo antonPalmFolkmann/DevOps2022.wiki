@@ -1,4 +1,4 @@
-# User Endpoint
+# Users
 
 ## Register
 
