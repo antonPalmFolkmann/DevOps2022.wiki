@@ -29,7 +29,7 @@ Empty string if there are no errors, otherwise a string describing the error
 - `201`: When everything went well
 
 
-## `login`, `logout`
+## `/login` and `/logout`
 
 ### Request 
 
