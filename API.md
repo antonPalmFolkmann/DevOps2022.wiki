@@ -1,6 +1,39 @@
 # User Endpoint
 
+## Register
+
+Path: `/register`
+
+### Request
+
+```js
+{
+    username: "username",
+    email: "email@email.com",
+    password: "password"
+}
+```
+
+### Response
+
+Empty string if there are no errors, otherwise a string describing the error
+
+```js
+{
+    error: ""
+}
+```
+#### Status Codes
+
+- `500`: When the JSON body could not be parsed
+- `400`: When the JSON body is malformed
+- `500`: When the User entity could not be created in the Database
+- `201`: When everything went well
+
+
 ## Login & Logout
+
+Path: `/login`, `/logout`
 
 ### Request 
 
@@ -22,31 +55,22 @@
 }
 ```
 
-### Status Codes
+#### Status Codes
 
-- `500`: When the JSON request could not be parsed
+- `500`: When the JSON body could not be parsed, or when the cookie store could not be updated with the `username` and `isAuthenticated`
+- `400`: When the JSON body is malformed
+- `404`: When the username of the user trying to login does not exist
+- `403`: When the password is incorrect
+- `200`: When the user is logged in
 
-## Register
+### Logout Response
 
-### Request
+No response object
 
-```js
-{
-    username: "username",
-    email: "email@email.com",
-    password: "password"
-}
-```
+#### Status Codes
 
-### Response
+- `200`: When the user is logged out
 
-Empty string if there are no errors, otherwise a string describing the error
-
-```js
-{
-    error: ""
-}
-```
 
 ## Timeline
 
@@ -73,10 +97,33 @@ Path: `/msgs/{username}`
 
 ```
 
+#### Status Codes
+
+- `400`: When there is no username in path
+- `404`: When the user corresponding the username does not exist
+- `500`: When the messages for the user could not be read from the database, or when the messages could not be marshaled as a JSON object
+- `200`: When there is content in the body
+
 ## Follow
 
 `/fllw/{username}`
 
+#### Status Codes
+
+- `403`: When there is no user logged in
+- `400`: When there is no username in path
+- `404`: When the username in path does not exist in the database
+- `500`: When the follow operation fails for any reason
+- `200`: When the user that is logged in now follows the username in path
+
 ## Unfollow
 
 `/unfllw/{username}`
+
+#### Status Codes
+
+- `403`: When there is no user logged in
+- `400`: When there is no username in path
+- `404`: When the username in path does not exist in the database
+- `500`: When the follow operation fails for any reason
+- `200`: When the user that is logged in no longer follows the username in path
