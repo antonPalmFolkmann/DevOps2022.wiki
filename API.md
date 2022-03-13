@@ -42,9 +42,11 @@
 
 Empty string if there are no errors, otherwise a string describing the error
 
+```js
 {
     error: ""
 }
+```
 
 ## Timeline
 
