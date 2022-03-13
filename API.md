@@ -88,7 +88,6 @@ There is no body in the response.
         ...,
     ]
 }
-
 ```
 
 #### Status Codes
@@ -117,3 +116,47 @@ There is no body in the response.
 - `404`: When the username in path does not exist in the database
 - `500`: When the follow operation fails for any reason
 - `200`: When the user that is logged in no longer follows the username in path
+
+# Messages
+
+## `/`
+
+### Request
+
+- An empty `GET`
+
+### Reponse
+
+```js
+{
+    msgs: [
+        ...,
+        {
+             authorName: "name",
+             text: "contents",
+             pubDate: "timestamp",
+             flagged: false
+        },
+        ...,
+    ]
+}
+```
+
+## `/public`
+
+```js
+{
+    msgs: [
+        ...,
+        {
+             authorName: "name",
+             text: "contents",
+             pubDate: "timestamp",
+             flagged: false
+        },
+        ...,
+    ]
+}
+```
+
+## `/add_message`
