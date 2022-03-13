@@ -59,7 +59,7 @@ Empty string if there are no errors, otherwise a string describing the error
 - `403`: When the password is incorrect
 - `200`: When the user is logged in
 
-### `logout` Response
+### `/logout` Response
 
 There is no body in the response.
 
