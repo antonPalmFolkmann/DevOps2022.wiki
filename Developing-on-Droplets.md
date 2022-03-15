@@ -4,6 +4,8 @@ It is necessary to do this only once.
 
 ## Install `doctl`
 
+The API key should be provided by the digital ocean account owner.
+
 [Download, install, and configure the CLI for digital ocean](https://docs.digitalocean.com/reference/doctl/how-to/install/)
 
 ## Add Public SSH Key to Digital Ocean Account
