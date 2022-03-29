@@ -1,11 +1,22 @@
 # Production
 
-## Dependencies
+## First-time setup
+
+### Environment variables
+
+The setup requires docker and docker-compose. Digital Ocean provides Droplet images with these tools preinstalled. You can use the image slug `docker-20-04` for this.
+
+`docker-compose` depends on a `.env` file in the same directory as itself to contain secrets. It should include:
+
+- `POSTGRES_PASSWORD`
+
+A complete list of dependencies for starting production is:
 
 - Git
-- Docker (provided by Digital Ocean image)
+- Docker
 - wget
-- Network tab: floating ip
+
+You should also make sure to configure a floating IP found under Digital Ocean's _Networking_ tab for the droplet.
 
 # CI/CD Pipeline
 
