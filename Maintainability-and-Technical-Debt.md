@@ -37,6 +37,10 @@ SonarCloud: https://sonarcloud.io/project/overview?id=antonPalmFolkmann_DevOps20
 
 BetterCodeHub: https://bettercodehub.com/results/antonPalmFolkmann/DevOps2022
 
+## [ScanCode toolkit] (https://scancode-toolkit.readthedocs.io/en/stable/)
+
+This tool is run via a script (ScanCode.txt). The script installs the toolkit, runs it in a python3 virtual environment, and runs a JS program checking for unwanted licenses in the code. 
+
 ## Future Considerations
 
 - ShellCheck
