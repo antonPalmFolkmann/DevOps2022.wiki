@@ -1,3 +1,13 @@
+
+We want to try doing it via 
+
+https://docs.docker.com/compose/compose-file/deploy/
+https://www.youtube.com/watch?v=Yq-SQTESTJE
+
+The below doesn't seem to work well with docker-compose.
+
+---------------------
+
 # Creating a Manager Node
 
 1. Run `./src/scripts/digitial-ocean/droplet-up.sh swarm-manager` to create a new droplet
