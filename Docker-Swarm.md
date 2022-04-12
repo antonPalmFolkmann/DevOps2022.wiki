@@ -58,5 +58,5 @@ ssh root@$SWARM_MANAGER_IP "docker node ls"
 # Starting Services
 
 ```sh
-ssh root@$SWARM_MANAGER_IP "docker service create -p 8080:8080 --name minitwit  antonfolkmann/minitwit"
+ssh root@$SWARM_MANAGER_IP "docker service create -p 8081:8081 8080:8080 --name minitwit  antonfolkmann/minitwit"
 ```
