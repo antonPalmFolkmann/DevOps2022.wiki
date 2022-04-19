@@ -19,3 +19,5 @@ For log rotation we use the bash tool `logrotate`. It provides a simple way to d
 - That no error should be thrown if the file doesn't exist
 - The job should not run if the file is empty
 - Create a new file after removing the file
+
+Link to DO log rotation: https://www.digitalocean.com/community/tutorials/how-to-manage-logfiles-with-logrotate-on-ubuntu-20-04
