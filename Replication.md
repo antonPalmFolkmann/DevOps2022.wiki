@@ -1,20 +1,19 @@
+# Docker Swarm
 
-We want to try doing it via 
+While it has been possible to create a docker swarm with a manager node and two worker nodes, wanting to replicate only part of the application stack is problematic. In short, it is difficult to integrate docker-compose with docker swarm. All guides found on the internet (for example [this guide](https://www.ionos.com/digitalguide/server/know-how/docker-orchestration-with-swarm-and-compose/) or [this guide](https://codefresh.io/docker-tutorial/deploy-docker-compose-v3-swarm-mode-cluster/) suggest firing up a locally host container registry. 
+Due to inexperience with the docker swarm and docker registries, we have opted for a hot standby server solution instead.
 
-https://docs.docker.com/compose/compose-file/deploy/
-https://www.youtube.com/watch?v=Yq-SQTESTJE
+The benefits of docker swarm is...
 
-The below doesn't seem to work well with docker-compose.
+The limitations of docker swarm is...
 
----------------------
-
-# Creating a Manager Node
+## Creating a Manager Node
 
 1. Run `./src/scripts/digitial-ocean/droplet-up.sh swarm-manager` to create a new droplet
 2. Save production's IP using `SWARM_MANAGER_IP=$(doctl compute droplet get swarm-manager --format "Public IPv4" --no-header)`
 3. Save production's IP using `SWARM_MANAGER_ID=$(doctl compute droplet get swarm-manager --format ID --no-header)`
 
-# Creating Worker Nodes
+## Creating Worker Nodes
 
 The first worker will be the the Droplet already running as production.
 
@@ -65,7 +64,7 @@ Check that the cluster has been set-up correctly. There should be three hosts; i
 ssh root@$SWARM_MANAGER_IP "docker node ls"
 ```
 
-# Starting Services
+## Starting Services
 
 ```sh
 ssh root@$SWARM_MANAGER_IP "docker service create -p 8081:8081 8080:8080 --name minitwit  antonfolkmann/minitwit"
