@@ -1,6 +1,6 @@
 # Docker Swarm
 
-While it has been possible to create a docker swarm with a manager node and two worker nodes, wanting to replicate only part of the application stack is problematic. In short, it is difficult to integrate docker-compose with docker swarm. All guides found on the internet (for example [this guide](https://www.ionos.com/digitalguide/server/know-how/docker-orchestration-with-swarm-and-compose/) or [this guide](https://codefresh.io/docker-tutorial/deploy-docker-compose-v3-swarm-mode-cluster/) suggest firing up a locally host container registry. 
+While it has been possible to create a docker swarm with a manager node and two worker nodes, wanting to replicate only part of the application stack is problematic. In short, it is difficult to integrate docker-compose with docker swarm. All guides found on the internet (for example [this guide](https://www.ionos.com/digitalguide/server/know-how/docker-orchestration-with-swarm-and-compose/) or [this guide](https://codefresh.io/docker-tutorial/deploy-docker-compose-v3-swarm-mode-cluster/)) suggest firing up a locally host container registry. 
 Due to inexperience with the docker swarm and docker registries, we have opted for a hot standby server solution instead.
 
 The benefits of docker swarm is...
