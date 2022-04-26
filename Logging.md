@@ -23,4 +23,4 @@ For log rotation we use the bash tool `logrotate`. It provides a simple way to d
 Link to DO log rotation: https://www.digitalocean.com/community/tutorials/how-to-manage-logfiles-with-logrotate-on-ubuntu-20-04
 
 Command to rotate logs:
-```sudo logrotate /etc/logrotate.conf --debug```
+```sudo logrotate /etc/logrotate.conf --debug``
