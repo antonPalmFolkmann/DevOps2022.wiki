@@ -87,4 +87,4 @@
 
 # Pen-Test
 
-For pen testing we utilized [zaproxy](https://www.zaproxy.org/). The tool managed to detect a missing 'X-Content-Type-Options Header' threat, whose risk level was rated low. 
+For pen testing we utilized the vulnerability scanning tool [zaproxy](https://www.zaproxy.org/), which managed to detect a missing 'X-Content-Type-Options Header' threat and label it as a low risk. 
