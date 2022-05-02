@@ -158,3 +158,19 @@ There is no body in the response.
 ```
 
 ## `/add_message`
+
+### Request
+
+```json
+{
+    "authorName": "the author of the message",
+    "text": "the contents of the message"
+}
+```
+
+### Response
+
+- `403` if there is no user authenticated
+- `500` if the JSON cannot be parsed for any reason, or if there is some error adding the message
+- `400` if the JSON request body can be parsed, but it is malformed 
+- `201` on success
