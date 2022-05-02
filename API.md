@@ -4,11 +4,11 @@
 
 ### Request
 
-```js
+```json
 {
-    username: "username",
-    email: "email@email.com",
-    password: "password"
+    "username": "username",
+    "email": "email@email.com",
+    "password": "password"
 }
 ```
 
@@ -31,21 +31,21 @@ Empty string if there are no errors, otherwise a string describing the error
 
 ### Request 
 
-```js
+```json
 {
-    username: "username",
-    password: "password"
+    "username": "username",
+    "password": "password"
 }
 ```
 
 ### `/login` Response
 
-```js
+```json
 {
-    username: "username",
-    email: "email@email.com",
-    avatar: "www.image_url.com",
-    follows: [ "username1", "username2", ...,  "usernamex" ]
+    "username": "username",
+    "email": "email@email.com",
+    "avatar": "www.image_url.com",
+    "follows": [ "username1", "username2", "usernamex" ]
 }
 ```
 
@@ -70,20 +70,18 @@ There is no body in the response.
 
 ### Response 
 
-```js
+```json
 {
-    username: "username",
-    email: "email@email.com",
-    avatar: "www.image_url.com"
-    msgs: [
-        ...,
+    "username": "username",
+    "email": "email@email.com",
+    "avatar": "www.image_url.com"
+    "msgs": [
         {
-             authorName: "name",
-             text: "contents",
-             pubDate: "timestamp",
-             flagged: false
+             "authorName": "name",
+             "text": "contents",
+             "pubDate": "timestamp",
+             "flagged": false
         },
-        ...,
     ]
 }
 ```
@@ -125,34 +123,30 @@ There is no body in the response.
 
 ### Reponse
 
-```js
+```json
 {
-    msgs: [
-        ...,
+    "msgs": [
         {
-             authorName: "name",
-             text: "contents",
-             pubDate: "timestamp",
-             flagged: false
+             "authorName": "name",
+             "text": "contents",
+             "pubDate": "timestamp",
+             "flagged": false
         },
-        ...,
     ]
 }
 ```
 
 ## `/public`
 
-```js
+```json
 {
-    msgs: [
-        ...,
+    "msgs": [
         {
-             authorName: "name",
-             text: "contents",
-             pubDate: "timestamp",
-             flagged: false
+             "authorName": "name",
+             "text": "contents",
+             "pubDate": "timestamp",
+             "flagged": false
         },
-        ...,
     ]
 }
 ```
