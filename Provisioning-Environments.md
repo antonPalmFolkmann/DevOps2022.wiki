@@ -1,7 +1,47 @@
-# Production
-
-Notes on the guide
+A legend of sorts:
 - Anything enclosed by \<ALL CAPS\> means that you should replace it with your own value. For example, \<YOUR GROUP\> becomes Devopps
+
+
+# Developer Environment
+
+## Preliminary Set-up
+
+Provisioning Production environments requires preliminary setup of the `doctl` CLI tool
+
+### Install `doctl`
+
+The API key should be provided by the digital ocean account owner.
+
+[Download, install, and configure the CLI for digital ocean](https://docs.digitalocean.com/reference/doctl/how-to/install/)
+
+## Add Public SSH Key to Digital Ocean Account
+
+```sh
+doctl compute ssh-key import --public-key-file </path/to/public-key-file.pub> <meaningful-name>
+```
+
+Verify that it was added by observing the output of:
+
+```sh
+doctl compute ssh-key list
+
+## Provision a Digital Ocean Droplet
+
+From the root of the repository run:
+
+```
+./src/scripts/digital_ocean/droplet-up.sh <UNIQUE DROPLET NAME>
+```
+
+## Destroy a Digital Ocean Droplet
+
+From the root of the repository run:
+
+```
+./src/scripts/digital_ocean/droplet-down.sh <THE TARGET DROPLET'S NAME>
+```
+
+# Production Environment
 
 ## Preliminary Set-up
 
@@ -51,7 +91,3 @@ To remove the existing production environment run the following command from the
 ```sh
 make destroy-prod
 ```
-
-# CI/CD Pipeline
-
-![image](https://user-images.githubusercontent.com/74768013/156901248-08222ff1-5420-4f91-8756-07b5c962903a.png)
