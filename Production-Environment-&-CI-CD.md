@@ -1,22 +1,56 @@
 # Production
 
-## First-time setup
+Notes on the guide
+- Anything enclosed by \<ALL CAPS\> means that you should replace it with your own value. For example, \<YOUR GROUP\> becomes Devopps
 
-### Environment variables
+## Preliminary Set-up
 
-The setup requires docker and docker-compose. Digital Ocean provides Droplet images with these tools preinstalled. You can use the image slug `docker-20-04` for this.
+Bootstrapping the production environment requires preliminary setup of:
 
-`docker-compose` depends on a `.env` file in the same directory as itself to contain secrets. It should include:
+1. SSH keys for production
+2. Environment variables in a `.env` file
+3. Secrets for the bootstrap script in a `secrets` file
 
-- `POSTGRES_PASSWORD`
+### Generate SSH Keys
 
-A complete list of dependencies for starting production is:
+From the root of the repository execute the command:
 
-- Git
-- Docker
-- wget
+```bash
+mkdir ssh_key && ssh-keygen -t rsa -b 4096 -q -N '' -f ./ssh_key/terraform
+```
 
-You should also make sure to configure a floating IP found under Digital Ocean's _Networking_ tab for the droplet.
+### Populate the `.env` File
+
+The contents of the `.env` file should be:
+
+```
+POSTGRES_PASSWORD=<ANY SECURE PASSWORD HERE>
+COOKIE_PASSWORD=<ANY SECURE PASSWORD HERE>
+```
+
+The contents of the `secrets` file should be:
+```
+export TF_VAR_do_token=<YOUR DO API TOKEN HERE, TALK TO THE DIGITAL OCEAN ACCOUNT OWNER IF YOU DON'T HAVE ONE>
+export SPACE_NAME=<FOLLOW GUIDE>
+export STATE_FILE=<FOLLOW GUIDE>
+export AWS_ACCESS_KEY_ID=<FOLLOW GUIDE>
+export AWS_SECRET_ACCESS_KEY=<FOLLOW GUIDE>
+```
+
+You can follow [this](https://github.com/itu-devops/itu-minitwit-docker-swarm-teraform#setup-secrets-environment-variables-file) guide for many of the values above.
+Skip the part about acquiring a Digital Ocean API key and use the one you should already have.
+
+## Bootstrapping a Production Environment
+
+To bootstrap a new production environment run the following command from the root of the repository:
+```sh
+make prod
+```
+
+To remove the existing production environment run the following command from the root of the repository:
+```sh
+make destroy-prod
+```
 
 # CI/CD Pipeline
 
