@@ -1,7 +1,6 @@
 A legend of sorts:
 - Anything enclosed by \<ALL CAPS\> means that you should replace it with your own value. For example, \<YOUR GROUP\> becomes Devopps
 
-
 # Developer Environment
 
 ## Preliminary Set-up
@@ -17,13 +16,14 @@ The API key should be provided by the digital ocean account owner.
 ## Add Public SSH Key to Digital Ocean Account
 
 ```sh
-doctl compute ssh-key import --public-key-file </path/to/public-key-file.pub> <meaningful-name>
+doctl compute ssh-key import --public-key-file </PATH/TO/PUBLIC-KEY-FILE.pub> <meaningful-name>
 ```
 
 Verify that it was added by observing the output of:
 
 ```sh
 doctl compute ssh-key list
+```
 
 ## Provision a Digital Ocean Droplet
 
@@ -59,7 +59,9 @@ From the root of the repository execute the command:
 mkdir ssh_key && ssh-keygen -t rsa -b 4096 -q -N '' -f ./ssh_key/terraform
 ```
 
-### Populate the `.env` File
+Add the contents of the private key to GitHub secrets as `PROD_KEY`.
+
+### Populate the `.env` and `secrts` Files
 
 The contents of the `.env` file should be:
 
@@ -80,12 +82,16 @@ export AWS_SECRET_ACCESS_KEY=<FOLLOW GUIDE>
 You can follow [this](https://github.com/itu-devops/itu-minitwit-docker-swarm-teraform#setup-secrets-environment-variables-file) guide for many of the values above.
 Skip the part about acquiring a Digital Ocean API key and use the one you should already have.
 
-## Bootstrapping a Production Environment
+## Creating a new Production Environment
 
-To bootstrap a new production environment run the following command from the root of the repository:
+First bootstrap a new production environment by running the following command from the root of the repository:
+
 ```sh
 make prod
 ```
+
+Observe the `production IP` that is reported by the bootstrap script and add to to GitHub secrets as `PROD_HOST`.
+You should set the `PROD_USER` secret to `root`.
 
 To remove the existing production environment run the following command from the root of the repository:
 ```sh
