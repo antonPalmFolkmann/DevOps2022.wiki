@@ -1,6 +1,6 @@
 # CI/CD Pipeline
 
-Here is a textual description of the CI/CD pipeline from a developer's perspective:
+Here is a textual description of the CD pipeline from a developer's perspective:
 
 1. Developers configure artifact stores
     1. Register for and configure DockerHub
